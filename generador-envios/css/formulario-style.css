@@ -1,0 +1,777 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500&display=swap');
+
+/* --- Paleta de colores inspirada en tu imagen --- */
+:root {
+    --brand-blue: #0D2D6A;           /* Azul corporativo del header */
+    --brand-orange: #F27C24;         /* Naranja para botones y acentos */
+    --brand-orange-hover: #d96d1f;   /* Naranja más oscuro para hover */
+    --text-dark: #212529;            /* Texto principal oscuro */
+    --text-light: #FFFFFF;           /* Texto claro para fondos oscuros */
+    --text-muted: #6c757d;           /* Texto secundario/gris */
+    --background-light: #FFFFFF;     /* Fondo para el formulario */
+    --background-grey: #F8F9FA;      /* Fondo para la página y secciones */
+    --border-color: #DEE2E6;         /* Color de borde estándar */
+    --error-color: #dc3545;          /* Rojo para errores */
+}
+/* Contenedor principal del formulario */
+.generador-envios-form-container {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0; /* Eliminamos el padding para que el header ocupe todo el ancho */
+    background-color: var(--background-light);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+    overflow: hidden; /* Para contener los bordes del header */
+}
+
+/* Título principal */
+.generador-envios-form-container h2 {
+    color: var(--brand-blue);
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Subtítulos de sección */
+.generador-envios-form-container h3 {
+    color: var(--brand-blue);
+    font-size: 20px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+/* Layout principal (flex) */
+.generador-envios-form-container .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.generador-envios-form-container .form-section {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Fila para agrupar campos (ej. Ciudad y Estado) */
+.generador-envios-form-container .form-group-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.generador-envios-form-container .form-group-row .form-group {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Grupo de Label + Input */
+.generador-envios-form-container .form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.generador-envios-form-container .form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Estilo de los campos de entrada y select */
+.generador-envios-form-container .form-group input[type="text"],
+.generador-envios-form-container .form-group input[type="email"],
+.generador-envios-form-container .form-group input[type="tel"],
+.generador-envios-form-container .form-group input[type="number"],
+.generador-envios-form-container .form-group select {
+ width: 100%;
+    padding: 12px 15px;
+    background-color: var(--background-grey);
+    border: 1px solid var(--border-color);
+    border-radius: 4px; 
+    font-size: 16px;
+    color: var(--text-dark);
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.generador-envios-form-container #destinatario_pais {
+    background-image: url('../img/peruflag.png');
+    background-repeat: no-repeat;
+    background-position: 15px center, right 15px center;
+    background-size: 22px, 16px;
+    padding-left: 45px;
+}
+
+.generador-envios-form-container .form-group input:focus,
+.generador-envios-form-container .form-group select:focus {
+    outline: none;
+    border-color: var(--brand-orange);
+     box-shadow: 0 0 0 2px rgba(242, 124, 36, 0.25); 
+}
+
+
+/* Grupo de input para Peso, Valor, etc. */
+.generador-envios-form-container .form-group .input-group {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.generador-envios-form-container .form-group .input-group .input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: var(--background-grey);
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-size: 16px;
+    border-radius: 0;
+    height: 48px;
+    box-sizing: border-box;
+}
+
+.generador-envios-form-container .form-group .input-group input,
+.generador-envios-form-container .form-group .input-group select {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.generador-envios-form-container .form-group .input-group > *:first-child,
+.generador-envios-form-container .form-group .input-group .input-group-prepend > .input-group-text,
+.generador-envios-form-container .form-group .input-group .input-group-prepend > select {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.generador-envios-form-container .form-group .input-group > *:last-child,
+.generador-envios-form-container .form-group .input-group .input-group-append > .input-group-text,
+.generador-envios-form-container .form-group .input-group > select:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.generador-envios-form-container .form-group .input-group > .input-group-prepend > .input-group-text {
+    border-right: 0;
+}
+
+.generador-envios-form-container .form-group .input-group > .input-group-append > .input-group-text {
+    border-left: 0;
+}
+
+.generador-envios-form-container .form-group .input-group > *:not(:first-child) {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.generador-envios-form-container .form-group .input-group > *:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.generador-envios-form-container .form-group input:focus,
+.generador-envios-form-container .form-group select:focus {
+    outline: none;
+    border-color: var(--brand-orange);
+    box-shadow: 0 0 0 3px rgba(242, 124, 36, 0.2);
+}
+
+/* Estilos para Select2 */
+.generador-envios-form-container .select2-container .select2-selection--single {
+    display: flex;
+    align-items: center;
+    width: 100% !important;
+    background-color: var(--background-grey) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+}
+
+.generador-envios-form-container .select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding-left: 15px !important;
+    padding-right: 40px !important; 
+    color: var(--text-dark) !important;
+}
+
+#select2-destinatario_pais-container {
+    font-size: 16px !important;
+    font-weight: normal !important;
+}
+
+.generador-envios-form-container .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 46px !important;
+    right: 10px !important;
+}
+
+.select2-dropdown {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+    background-color: var(--background-grey) !important;
+}
+
+.select2-results__option {
+    padding: 8px 15px;
+    color: var(--text-dark); /* Color de texto por defecto */
+}
+
+.select2-results__option[aria-selected=true] {
+    background-color: #ddd;
+}
+
+.generador-envios-form-container .img-flag {
+    width: 20px;
+    height: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.select2-results__option .img-flag {
+    width: 20px !important;
+    height: auto !important;
+}
+
+/* Grupo de input para Peso, Valor, etc. */
+.generador-envios-form-container .input-group {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.generador-envios-form-container .input-group .input-group-text {
+   display: flex;
+    align-items: center;
+    padding: 12px 15px; /* Coincide con el padding del input */
+    background-color: var(--background-grey);
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-size: 16px; /* Coincide con la fuente del input */
+}
+
+.generador-envios-form-container .input-group input,
+.generador-envios-form-container .input-group .form-control {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+
+/* Ajustar radios y bordes para los grupos */
+.generador-envios-form-container .input-group > .input-group-prepend > .input-group-text {
+    border-right: 0;
+    border-radius: 4px 0 0 4px;
+}
+
+.generador-envios-form-container .input-group > .input-group-append > .input-group-text {
+   border-left: 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.generador-envios-form-container .input-group > input:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.generador-envios-form-container .input-group > input:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.generador-envios-form-container .input-group > select,
+.generador-envios-form-container .input-group .input-group-prepend > select {
+    width: auto;
+    flex: 0 1 auto;
+    border-radius: 0 8px 8px 0;
+}
+
+.generador-envios-form-container .input-group > *:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
+
+/* Estilos para la leyenda de detalles del paquete */
+.generador-envios-form-container .form-legend {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--input-border-color);
+}
+
+.generador-envios-form-container .form-legend ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--text-color);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px; /* Espacio vertical y horizontal */
+    opacity: 0.9;
+}
+
+.generador-envios-form-container .form-legend ul li {
+    margin-bottom: 0;
+}
+
+.generador-envios-form-container .form-legend ul li strong {
+    font-weight: 600;
+}
+
+/* Pie de formulario y botones */
+.generador-envios-form-container .form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.generador-envios-form-container .form-footer-primero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 15px;
+}
+
+.generador-envios-form-container .button-secondary {
+    background-color: transparent;
+    color: var(--brand-orange);
+    border: 2px solid var(--brand-orange);
+    padding: 13px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.generador-envios-form-container .button-secondary:hover {
+    background-color: var(--brand-orange);
+    color: var(--text-light);
+}
+
+.generador-envios-form-container #calcular-envio,
+.generador-envios-form-container #generar-etiqueta {
+    background-color: var(--brand-orange);
+    color: var(--text-light);
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.generador-envios-form-container #calcular-envio:hover,
+.generador-envios-form-container #generar-etiqueta:hover {
+    background-color: var(--brand-orange-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilos para la sección de resultados */
+.generador-envios-form-container #shipping-results {
+    margin-top: 40px;
+    padding: 25px;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+}
+
+.generador-envios-form-container #shipping-results h3 {
+    color: var(--text-color);
+    border-bottom-color: var(--input-border-color);
+}
+
+.generador-envios-form-container .form-group .form-text {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 5px 15px 0;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.generador-envios-form-container .form-group input.error {
+    border-color: var(--error-color);
+    box-shadow: 0 0 8px rgba(232, 106, 106, 0.3);
+}
+
+.generador-envios-form-container .form-group .error-message {
+    color: var(--error-color);
+    font-size: 12px;
+    padding: 5px 15px 0;
+}
+
+/* --- Estilos del Nuevo Encabezado --- */
+
+.generador-envios-form-container .form-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--brand-blue); /* Fondo azul corporativo */
+    padding: 30px 40px;
+    /* border-radius: 15px 15px 0 0; Quitamos el redondeo inferior para que se una al contenedor */
+    margin-bottom: 20px; /* Espacio antes del contenido del formulario */
+}
+
+.generador-envios-form-container .header-content {
+    flex: 1;
+}
+
+.generador-envios-form-container .header-content h1 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 2.2em;
+    color: var(--text-light); /* Texto blanco */
+    margin: 0 0 5px 0;
+    line-height: 1.1;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.generador-envios-form-container .header-content p {
+    font-size: 1em;
+    color: var(--text-light); /* Texto blanco */
+    margin: 0;
+    line-height: 1.5;
+    max-width: 90%;
+    opacity: 0.9;
+}
+
+.generador-envios-form-container .header-image {
+    flex-shrink: 0;
+    margin-left: 30px;
+}
+
+.generador-envios-form-container .header-image img {
+    max-width: 120px; /* Slightly larger image */
+    height: auto;
+}
+
+.generador-envios-form-container #loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Ocupa el 70% de la altura visible para dar sensación de carga a pantalla completa */
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    opacity: 1;
+    visibility: visible;
+}
+.generador-envios-form-container .bouncing-box {
+    width: 350px; 
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.generador-envios-form-container #shipping-result h3 {
+    color: var(--brand-blue);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 20px;
+}
+
+.generador-envios-form-container #shipping-result h4 {
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-top: 15px;
+}
+
+/* Contenedor para el diseño de columnas (flexbox) */
+.generador-envios-form-container .results-columns {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las columnas pasen a la siguiente línea si no caben */
+    gap: 20px; /* Espacio entre las columnas */
+    margin-bottom: 20px;
+}
+
+/* Estilo de cada columna individual */
+.generador-envios-form-container .results-column {
+   flex: 1; /* Permite que las columnas crezcan y ocupen el espacio disponible */
+    min-width: 280px; /* Ancho mínimo antes de que se rompa la línea */
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--background-grey);
+}
+
+.generador-envios-form-container .results-column h4 {
+    margin-top: 0;
+}
+
+.generador-envios-form-container .form-content-wrapper {
+    padding: 10px 40px 40px 40px; /* Padding para el contenido debajo del header */
+}
+
+/* --- FIX PARA UNIFICAR ALTURA DE CAMPOS --- */
+
+/* Establece una altura uniforme para todos los campos de texto y el campo de país */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group select,
+.form-group .select2-container .select2-selection--single {
+    height: 48px;
+    box-sizing: border-box;
+    width: 100%; /* Asegura que todos los campos llenen su contenedor */
+}
+
+/* Alinea verticalmente el contenido dentro del campo de país (Select2) */
+.select2-selection--single .select2-selection__rendered {
+    line-height: 46px !important; /* Altura del campo (48px) - 2px de los bordes */
+}
+
+/* Ajusta la alineación de la bandera dentro del campo de país */
+.select2-selection__rendered .img-flag {
+    vertical-align: middle;
+    /* Puedes ajustar este margen si la bandera no queda perfectamente centrada */
+    /* margin-top: -2px; */
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px); /* La caja subirá 20px */
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    /* This rule targets the theme's container to remove the extra side padding on mobile */
+    .entry-content {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .generador-envios-form-container .form-row {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 0;
+    }
+
+    .generador-envios-form-container .form-group {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .generador-envios-form-container .form-group-row {
+        flex-direction: column;
+    }
+
+    .generador-envios-form-container .form-group-row .form-group {
+        width: 100%;
+    }
+
+    /* Make the form container full-width on mobile */
+    .generador-envios-form-container {
+        margin: 0;
+        padding: 20px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .generador-envios-form-container h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .generador-envios-form-container h3 {
+        font-size: 18px;
+        padding-bottom: 8px;
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
+
+    .generador-envios-form-container .form-content-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .generador-envios-form-container .header-image {
+        margin-right: 0;
+        margin-bottom: 0;
+        text-align: center;
+        padding: 20px; /* Add some padding here */
+    }
+
+    .generador-envios-form-container .header-image img {
+        max-width: 120px;
+    }
+
+    .generador-envios-form-container .form-group label {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .generador-envios-form-container .form-group .form-text {
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+  .generador-envios-form-container .form-group input[type="text"],
+.generador-envios-form-container .form-group input[type="email"],
+.generador-envios-form-container .form-group input[type="tel"],
+.generador-envios-form-container .form-group input[type="number"],
+.generador-envios-form-container .form-group select {
+    width: 100%;
+    padding: 11px 15px;
+    background-color: var(--background-grey);
+    border: 1px solid var(--border-color);
+    border-radius: 4px; 
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-dark);
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .generador-envios-form-container .iti.iti--allow-dropdown {
+        width: 100%;
+    }
+
+    .generador-envios-form-container .form-footer {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .generador-envios-form-container .form-footer .button-secondary {
+        order: 1;
+    }
+
+    .generador-envios-form-container .form-footer .button {
+        order: 2;
+        width: 100%;
+    }
+
+    .generador-envios-form-container .button, .generador-envios-form-container .button-secondary {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .generador-envios-form-container .results-columns {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .generador-envios-form-container .result-item {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 500px) {
+    .generador-envios-form-container {
+        padding: 15px;
+    }
+
+    .generador-envios-form-container .header-image {
+        padding: 15px;
+    }
+
+    .generador-envios-form-container .header-image h2 {
+        font-size: 18px;
+    }
+
+    .generador-envios-form-container .header-image p {
+        font-size: 12px;
+    }
+
+    .generador-envios-form-container h3 {
+        font-size: 16px;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+    .generador-envios-form-container .form-group label {
+        font-size: 12px;
+    }
+
+    .generador-envios-form-container .form-group input[type="text"],
+    .generador-envios-form-container .form-group input[type="email"],
+    .generador-envios-form-container .form-group input[type="tel"],
+    .generador-envios-form-container .form-group input[type="number"],
+    .generador-envios-form-container .form-group select {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .generador-envios-form-container .form-group .form-text {
+        font-size: 10px;
+    }
+
+    .generador-envios-form-container .button, .generador-envios-form-container .button-secondary {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .generador-envios-form-container .form-content-wrapper {
+        padding: 0;
+    }
+    .generador-envios-form-container {
+        padding: 10px;
+    }
+
+    .generador-envios-form-container .header-image {
+        padding: 10px;
+    }
+
+    .generador-envios-form-container .header-image h2 {
+        font-size: 16px;
+    }
+
+    .generador-envios-form-container .header-image p {
+        font-size: 11px;
+    }
+
+    .generador-envios-form-container h3 {
+        font-size: 14px;
+    }
+
+    .generador-envios-form-container .form-group label {
+        font-size: 11px;
+    }
+
+    .generador-envios-form-container .form-group input[type="text"],
+    .generador-envios-form-container .form-group input[type="email"],
+    .generador-envios-form-container .form-group input[type="tel"],
+    .generador-envios-form-container .form-group input[type="number"],
+    .generador-envios-form-container .form-group select {
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .generador-envios-form-container .form-group .form-text {
+        font-size: 9px;
+    }
+
+    .generador-envios-form-container .button, .generador-envios-form-container .button-secondary {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
